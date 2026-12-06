@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getEntries } from '../lib';
+const entries = await getEntries();
+---
+<Base>
+  <EntryList entries={entries} />
+</Base>
