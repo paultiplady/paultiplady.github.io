@@ -1,0 +1,22 @@
+---
+import { entryUrl, fmtDate, tagUrl, type Entry } from '../lib';
+interface Props { entries: Entry[]; showKind?: boolean }
+const { entries, showKind = true } = Astro.props;
+---
+{entries.length === 0 ? (
+  <p class="empty">Nothing here yet.</p>
+) : (
+  <ul class="entries">
+    {entries.map((e) => (
+      <li>
+        <time datetime={e.data.date.toISOString()}>{fmtDate(e.data.date)}</time>
+        {showKind && e.data.kind !== 'post' && <span class="kind">{e.data.kind}</span>}
+        {e.data.draft && <span class="kind draft">draft</span>}
+        <a href={entryUrl(e)}>{e.data.title}</a>
+        {e.data.tags.length > 0 && (
+          <span class="tags">{e.data.tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

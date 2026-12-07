@@ -1,0 +1,46 @@
+---
+import { SITE } from '../site.config';
+import { url, isPreview } from '../lib';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const desc = description || SITE.description;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {desc && <meta name="description" content={desc} />}
+    {isPreview && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={url('rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title}: TIL`} href={url('til/rss.xml')} />
+    <meta property="og:title" content={title || SITE.title} />
+    {desc && <meta property="og:description" content={desc} />}
+  </head>
+  <body>
+    {isPreview && <div class="preview-banner">Preview build: drafts are shown and this page is not indexed.</div>}
+    <header class="site-header">
+      <a class="site-title" href={url('/')}>{SITE.title}</a>
+      <nav>
+        <a href={url('til/')}>TIL</a>
+        <a href={url('projects/')}>Projects</a>
+        <a href={url('tags/')}>Tags</a>
+        <a href={url('rss.xml')}>RSS</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <a href={SITE.links.github}>GitHub</a>
+    </footer>
+  </body>
+</html>

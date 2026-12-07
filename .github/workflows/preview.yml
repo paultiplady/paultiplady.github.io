@@ -1,0 +1,37 @@
+# Every PR gets a preview at <site>/pr-preview/pr-<number>/, drafts included,
+# not indexed. The preview is removed when the PR closes.
+name: PR preview
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+permissions:
+  contents: write
+  pull-requests: write
+  pages: read
+concurrency: preview-${{ github.ref }}
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        if: github.event.action != 'closed'
+        uses: actions/configure-pages@v5
+      - if: github.event.action != 'closed'
+        run: npm ci && npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/pr-preview/pr-${{ github.event.number }}/
+          SHOW_DRAFTS: 'true'
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
