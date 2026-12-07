@@ -15,6 +15,8 @@ npm run dev            # http://localhost:4321, drafts shown
 Kinds: `post`, `til`, `project` (set `--link` to the repo, app or artifact), `link`.
 New entries start with `draft: true`; flip it to `false` when it's ready.
 
+Astro telemetry is off in the npm scripts and in CI. To turn it off for any other `astro` command on your machine, run `npx astro telemetry disable` once.
+
 Publishing is a merge (or push) to `master`. The Deploy workflow builds the site and pushes it to the `gh-pages` branch.
 
 Every pull request gets a preview at `<site>/pr-preview/pr-<n>/`, linked in a PR comment.

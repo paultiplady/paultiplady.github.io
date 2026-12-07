@@ -9,6 +9,8 @@ permissions:
   pull-requests: write
   pages: read
 concurrency: preview-${{ github.ref }}
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
 jobs:
   preview:
     runs-on: ubuntu-latest
